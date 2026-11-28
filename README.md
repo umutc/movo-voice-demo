@@ -143,6 +143,10 @@ pnpm eval --profile core
 Notes:
 
 - Set `DEMO_RETURNING_PHONE` before the seed. The seed uses it for the demo family.
+- The seed writes trial slots for the 14 days after the day it runs. Migration `0004_roll_trial_slots`
+  keeps that window filled: `roll_trial_slots()` repeats the weekly pattern of the latest slots, and on
+  Supabase a `pg_cron` job runs it every day at 09:15 UTC. Without it the agent has no slot to offer two
+  weeks after the seed. After you add a session to `SLOT_PLAN`, run `pnpm db:seed` once.
 - `pnpm test:db` runs the real database adapter against `TEST_DATABASE_URL`.
 - Never commit `.env`.
 
